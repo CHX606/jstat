@@ -63,3 +63,27 @@ Let's look at a few chaining and shorthand examples:
         // do something with the min value
     }).beta( 0.5, 0.5 ).pdf();  // generate and return the pdf
                                 // of the beta function for all values
+
+### Repeatable random draws
+
+`jStat.setRandom(fn)` sets the random number generator used by `jStat.rand`
+and distribution samplers such as `jStat.normal.sample`. Pass a function
+that returns a number from 0 (inclusive) to 1 (exclusive) on each call.
+The default is `Math.random`.
+
+To repeat a sequence, create a fresh generator with the same seed before
+drawing again. The example uses the optional [seedrandom package](https://github.com/davidbau/seedrandom).
+
+    var jStat = require('jstat');
+    var seedrandom = require('seedrandom');
+
+    jStat.setRandom(seedrandom('experiment'));
+    var first = jStat.rand(1, 3);
+
+    jStat.setRandom(seedrandom('experiment'));
+    var second = jStat.rand(1, 3); // same three values as first
+
+    jStat.setRandom(Math.random);
+
+The generator is shared across jStat calls. Passing a generator created by
+`seedrandom` directly leaves `Math.random` available to the rest of your program.
