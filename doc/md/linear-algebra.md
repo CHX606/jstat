@@ -137,6 +137,34 @@ Performs Gaussian Elimination on matrix `A` augmented by matrix `B`.
 
 Performs Gauss-Jordan Elimination on matrix `A` augmented by matrix `B`.
 
+#### Solving a linear system
+
+For the equations `3x + y = 9` and `x + 2y = 8`, the coefficient matrix
+is `A` and the right-hand side is the column vector `B`.
+
+    var A = [[3, 1], [1, 2]];
+    var B = [[9], [8]];
+
+    var solution = jStat.gauss_elimination(A, B); // [2, 3]
+    var reduced = jStat.gauss_jordan(A, B);       // [[1, 0, 2], [0, 1, 3]]
+    var column = jStat.lstsq(A, B);               // approximately [[2], [3]]
+
+Gaussian elimination returns the solution as a flat array. Gauss-Jordan
+elimination returns the reduced augmented matrix, with the solution in its
+last column. The least-squares solver uses QR decomposition and returns a
+column vector when given a column vector. Here the system has an exact
+solution, so all three give `x = 2` and `y = 3` up to floating-point rounding.
+
+To compare the three methods on your machine, use the same input and number
+of repetitions for each. Replace `A` and `B` with a representative system
+when measuring a particular workload.
+
+    ['gauss_elimination', 'gauss_jordan', 'lstsq'].forEach(function(method) {
+        console.time(method);
+        for (var i = 0; i < 10000; i++) jStat[method](A, B);
+        console.timeEnd(method);
+    });
+
 ### lu( A )
 
 Perform the LU decomposition on matrix `A`.
